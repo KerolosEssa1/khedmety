@@ -1,0 +1,6 @@
+/* Youth and points: search, give/deduct */
+function youth(){var l=Y.map(function(y,i){return{i:i,y:y}}).filter(function(o){return o.y.n.indexOf(q)>-1});
+  $('v-youth').innerHTML=hd('الشباب والطايو')+'<input id="sq" placeholder="ابحث بالاسم" value="'+esc(q)+'">'+l.map(function(o){return'<div class="card"><div class="row"><div><b>'+esc(o.y.n)+'</b><small>'+G[o.y.g]+'</small></div><b style="color:var(--gold)">🪙 '+o.y.p+'</b></div><div class="row" style="margin-top:8px"><input class="amt" type="number" min="1" value="10" id="a'+o.i+'"><div><button class="btn s" data-add="'+o.i+'">إعطاء</button> <button class="btn s r" data-sub="'+o.i+'">خصم</button></div></div></div>'}).join('');
+  $('sq').oninput=function(){q=this.value;youth();$('sq').focus();$('sq').setSelectionRange(q.length,q.length)};
+  function ch(s){return function(){var i=+this.dataset[s],v=parseInt($('a'+i).value,10);if(!(v>0)){say('اكتب رقم صحيح');return}var d=s==='add'?v:-v;Y[i].p=Math.max(0,Y[i].p+d);LOG.push([Y[i].n,d,'يدوي']);say((d>0?'+':'')+d+' لـ '+Y[i].n);youth()}}
+  document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=ch('add')});document.querySelectorAll('[data-sub]').forEach(function(b){b.onclick=ch('sub')})}

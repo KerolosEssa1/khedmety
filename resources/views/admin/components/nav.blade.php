@@ -1,0 +1,1 @@
+<nav><button data-v="home" aria-current="true"><span>🏠</span>الرئيسية</button><button data-v="att"><span>✅</span>التحضير</button><button data-v="req"><span>📥</span>الطلبات</button><button data-v="youth"><span>👥</span>الشباب</button></nav>

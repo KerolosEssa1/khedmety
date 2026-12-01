@@ -1,0 +1,51 @@
+/* Splash screen (logo, app name, greeting) */
+#splash{position:fixed;inset:0;z-index:99;overflow:hidden;background:radial-gradient(circle at 50% 38%,#7b1e34 0,#4d0f20 55%,#2b0712 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s}
+#splash::before{content:'';position:absolute;width:520px;height:520px;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(224,180,92,.28),transparent 65%);animation:gl 1.6s ease-out both}
+#splash::after{content:'';position:absolute;inset:0;opacity:.14;background-image:url("../../img/pattern-splash.svg");-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
+#splash>*{position:relative;z-index:1}
+#splash.off{opacity:0;pointer-events:none}
+#splash img{width:min(52vw,210px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px rgba(224,180,92,.35),0 0 0 6px rgba(224,180,92,.6),0 24px 60px rgba(0,0,0,.5);animation:sl 1.1s cubic-bezier(.2,.8,.2,1) both}
+#splash h1{margin-top:30px;font-size:28px;color:#f6e7c8;font-weight:600;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.35);animation:su .8s .7s both}
+#splash p{margin-top:6px;font-size:15px;color:#e0b45c;animation:su .8s 1.1s both}
+#splash .dv{display:flex;align-items:center;gap:10px;margin-top:22px;width:min(52vw,210px);animation:su .8s 1.4s both}
+#splash .dv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#e0b45c)}
+#splash .dv i:last-child{background:linear-gradient(270deg,transparent,#e0b45c)}
+@keyframes gl{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes sl{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+
+/* Safety net: even if JavaScript fails, the splash fades out by itself after ~4.4s */
+#splash{animation:splashAuto .6s ease 4.4s forwards}
+@keyframes splashAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* Welcome slides (optional, off by default) */
+.onb{display:flex;flex-direction:column;min-height:calc(100vh - 24px);padding:6px 0 18px}
+.onb .sk{align-self:flex-end;color:var(--mute);padding:8px 4px;font-size:14px}
+.onb .osl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.onb .ill{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;font-size:80px;background:radial-gradient(circle,var(--gold-soft),var(--bg2));border:2px solid var(--gold);box-shadow:0 0 0 10px var(--bg2),0 0 0 11.5px var(--line)}
+.onb img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 10px var(--bg2),0 0 0 11.5px var(--line)}
+.onb h1{font-size:25px;margin-top:12px}
+.onb p{color:var(--mute);font-size:15px;max-width:300px;line-height:1.9}
+.dots{display:flex;gap:6px;justify-content:center;margin:18px 0 4px}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:.25s}
+.dots i.on{width:26px;background:var(--gold)}
+
+/* Responsive: splash and optional welcome slides */
+@media(max-width:520px){
+  #splash h1{font-size:24px;margin-top:22px}
+  #splash p{font-size:14px}
+  #splash::before{width:min(520px,100vw);height:min(520px,100vw)}
+  .onb .ill,.onb img{width:min(180px,52vw);height:min(180px,52vw)}
+  .onb .ill{font-size:min(80px,24vw)}
+  .onb h1{font-size:22px}
+  .onb p{max-width:90%;font-size:14px}
+}
+@media(max-width:374.98px){
+  #splash img{width:min(52vw,180px)}
+  #splash h1{font-size:21px}
+  #splash p{font-size:13px}
+  #splash .dv{width:min(52vw,180px)}
+  .onb h1{font-size:20px}
+}

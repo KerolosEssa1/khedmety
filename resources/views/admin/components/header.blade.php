@@ -1,0 +1,1 @@
+<header class="top"><div class="brand"><div><b>لوحة الخدام</b><span>اجتماع الشباب</span></div><img class="logo" src="{{ asset('assets/img/logo-192.webp') }}" alt="شعار اجتماع الشباب"></div><div style="display:flex;gap:8px"><button class="ic" data-v="set" aria-label="الإعدادات">⚙️</button><button class="ic" id="theme" aria-label="تبديل الوضع">🌓</button></div></header>

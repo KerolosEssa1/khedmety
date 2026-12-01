@@ -1,0 +1,30 @@
+/* Themes: page backdrop, kiahk / qiyama / sawm skins, animated hero */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;z-index:-1;pointer-events:none;opacity:.32;background-image:url("../../img/pattern-petrol.svg");-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+body[data-skin=kiahk]{--sk:linear-gradient(180deg,#0a1646,#27418c 55%,transparent)}
+body[data-skin=qiyama]{--sk:linear-gradient(180deg,#4a1a28,#d9694a 55%,transparent)}
+body[data-skin=sawm]{--sk:linear-gradient(180deg,#2e1850,#b0618f 55%,transparent)}
+body::after{content:"";position:absolute;top:0;left:0;right:0;height:320px;z-index:-1;pointer-events:none;background:var(--sk,none);opacity:.5;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+:root[data-theme=light] body::after{opacity:.28}
+body[data-skin=qiyama]{--bg:#1a0f12;--bg2:#26141a;--card:#16213a;--line:#2d3b5e;--gold:#e8b86a;--gold-soft:#3a2a1e;--text:#f5ecdc;--mute:#a9a3b8;--ok:#5fcf8a;color-scheme:dark}
+body[data-skin=qiyama]::before,body[data-skin=qiyama]::after,#rays{display:none}
+:root[data-theme] body[data-skin=qiyama]:has(#s-app.on #v-home.on)::after{display:block;background:url("../../img/scene-qiyama.svg") center bottom/100% auto no-repeat,linear-gradient(#46101a,#5a1520);opacity:1;top:calc(-1*env(safe-area-inset-top,0px));height:calc(var(--hh) + env(safe-area-inset-top,0px));border-radius:0 0 28px 28px;z-index:-3;-webkit-mask-image:none;mask-image:none}
+body[data-skin=qiyama]:has(#s-app.on #v-home.on) #rays{display:block}
+#rays{position:absolute;left:0;right:0;top:calc(-1*env(safe-area-inset-top,0px));height:calc(var(--hh) + env(safe-area-inset-top,0px));overflow:hidden;border-radius:0 0 28px 28px;z-index:-2;pointer-events:none;background:url("../../img/pattern-lattice.svg") 0 0/44px 44px}
+#rays i{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--w)*.13 - 6px),transparent calc(100% - var(--w)*.13 + 18px));mask-image:linear-gradient(#000 calc(100% - var(--w)*.13 - 6px),transparent calc(100% - var(--w)*.13 + 18px))}
+#rays i::before{content:'';position:absolute;left:calc(var(--w)*.324);top:calc(100% - var(--w)*.13);width:calc(var(--w)*2.2);aspect-ratio:1;margin:calc(var(--w)*-1.1) 0 0 calc(var(--w)*-1.1);border-radius:50%;background:repeating-conic-gradient(rgba(255,226,190,.24) 0 13deg,transparent 13deg 30deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);animation:spin 80s linear infinite}
+#rays::after{content:'';position:absolute;left:calc(var(--w)*.324);top:calc(100% - var(--w)*.13);width:calc(var(--w)*.6);aspect-ratio:1;margin:calc(var(--w)*-.3) 0 0 calc(var(--w)*-.3);border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.45),transparent 65%);animation:pls 4s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pls{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#rays i::before,#rays::after{animation:none}}
+#lil{display:none;position:absolute;left:0;right:0;top:calc(-1*env(safe-area-inset-top,0px));height:calc(var(--hh) + env(safe-area-inset-top,0px));overflow:hidden;border-radius:0 0 28px 28px;z-index:-1;pointer-events:none}
+body[data-skin=qiyama]:has(#s-app.on #v-home.on) #lil{display:block}
+#lil svg{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.lily{animation:sway 4s ease-in-out infinite alternate}
+.lily.l1{transform-origin:438px 790px}
+.lily.l2{transform-origin:420px 790px;animation-duration:3.4s;animation-delay:-1.2s}
+.lily.l3{transform-origin:498px 790px;animation-duration:4.6s;animation-delay:-2.2s}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.lily{animation:none}}
+:root[data-theme=light] body[data-skin=qiyama]{--bg:#fdf6ec;--bg2:#f5e8d4;--card:#fff;--line:#eadcc6;--gold:#b8841c;--gold-soft:#f8ecd2;--text:#1f1c2e;--mute:#6d6a7c;--ok:#1d9a55;color-scheme:light}
+body[data-skin=qiyama] .go span{background:#5a1220;color:#fff;border-color:#e0ad45}
+body[data-skin=qiyama]:has(#s-app.on #v-home.on) :is(.top,.hello,.gl){--text:#f8efe0;--mute:#ecd2c0;--gold:#f0c070;--card:rgba(40,12,16,.45);--line:rgba(240,192,112,.5);--gold-soft:rgba(240,192,112,.18);--bg:#3a0f1a;color:var(--text)}

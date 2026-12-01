@@ -1,0 +1,69 @@
+.dash-nav{display:flex;gap:8px;overflow:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:20px}
+.dash-nav button{white-space:nowrap;padding:10px 14px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+.dash-nav button:hover{background:var(--bg2);color:var(--text)}
+.dash-nav button.active{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.dash-view{display:none;gap:18px}
+.dash-view.on{display:grid}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dash-head h3{font-size:18px}
+.dash-head p{font-size:13px;color:var(--mute)}
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dash-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dash-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dash-stat{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.dash-stat span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.dash-stat b{display:block;font-size:26px;line-height:1.2;color:var(--gold)}
+.dash-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dash-toolbar input{max-width:260px}
+.dash-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;font-weight:600}
+.dash-chip.active{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.dash-module{display:grid;gap:12px}
+.dash-module-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dash-module-id{display:flex;align-items:center;gap:10px;min-width:0}
+.dash-module-icon{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;background:var(--gold-soft);font-size:18px}
+.dash-module-id b{display:block;font-size:14px}
+.dash-module-id small{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.dash-switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
+.dash-switch input{width:17px;height:17px;accent-color:var(--gold)}
+.dash-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dash-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700}
+.dash-pill.off{background:var(--bg2);color:var(--mute)}
+.dash-progress{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.dash-progress i{display:block;height:100%;background:var(--gold)}
+.dash-perm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dash-perm label{margin:0;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:var(--bg2);font-size:12px;color:var(--text)}
+.dash-perm input{width:16px;height:16px;accent-color:var(--gold)}
+.dash-table{width:100%;border-collapse:collapse;font-size:13px}
+.dash-table th,.dash-table td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right}
+.dash-table th{color:var(--mute);font-size:12px}
+.dash-table tr:last-child td{border-bottom:0}
+.dash-log{display:grid;gap:8px}
+.dash-log-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:13px}
+.dash-log-item time{font-size:11px;color:var(--mute);white-space:nowrap}
+.dash-empty{padding:24px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+.dash-form{display:grid;gap:10px}
+.dash-form label{margin:0}
+@media(max-width:900px){.dash-grid.four,.dash-grid.three,.dash-grid{grid-template-columns:1fr}.dash-perm{grid-template-columns:1fr}}
+@media(max-width:520px){.dash-nav{width:100%}.dash-head{display:grid}.dash-table th,.dash-table td{padding:9px 5px}}
+
+/* Responsive: scrollable tables, flexible toolbars and compact grids */
+.dash-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:767px){
+  .dash-toolbar input{max-width:100%;width:100%}
+  .dash-log-item{align-items:flex-start;flex-wrap:wrap}
+  .dash-log-item time{white-space:normal}
+  .dash-stat{padding:13px}
+  .dash-stat b{font-size:22px}
+}
+@media(max-width:520px){
+  .dash-nav button{padding:9px 11px;font-size:13px}
+  .dash-table{min-width:520px}
+  .dash-table th,.dash-table td{white-space:normal;overflow-wrap:anywhere}
+  .dash-head>div{min-width:0}
+  .dash-view.on{gap:14px}
+}
+@media(max-width:374.98px){
+  .dash-nav button{padding:8px 9px;font-size:12px}
+  .dash-stat b{font-size:20px}
+  .dash-chip{padding:6px 10px;font-size:12px}
+}
